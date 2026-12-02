@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex,nofollow">
   <title>WorldBridge · Bridging Scattered Views for Coherent 3D World Generation</title>
   <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=paper1">
   <script defer src="assets/scenes.js"></script>
   <script defer src="viewer.js"></script>
   <script defer src="page.js"></script>
@@ -42,15 +42,12 @@
         <li><sup>4</sup>The University of Tokyo</li>
       </ul>
       <p class="author-notes"><span><sup>*</sup> Work done during the internship at Tencent.</span> <span><sup>†</sup> Corresponding author.</span> <span><sup>‡</sup> Project leader.</span></p>
-      <nav class="publication-links" aria-label="Page sections">
-        <a href="#benchmarks">Benchmark</a>
-        <a href="#method">Method</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#results">Results</a>
-        <a href="#comparisons">Video comparisons</a>
-        <a href="#point-clouds">Point clouds</a>
+      <nav class="paper-links" aria-label="Paper resources">
+        <a class="paper-link" href="https://arxiv.org/abs/2611.34079">arXiv <span aria-hidden="true">↗</span></a>
+        <a class="paper-link" href="https://huggingface.co/papers/2611.34079"><span aria-hidden="true">🤗</span> Hugging Face Papers <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
+    <p class="teaser-caption">WorldBridge brings scattered views into one 3D scene, generating the spaces between them as the camera moves.</p>
     <figure class="hero-demo">
       <div class="hero-screen">
         <video id="feature-video" poster="assets/bakery-sr-poster.webp" src="assets/bakery-sr-1512p.mp4" preload="none" muted playsinline aria-label="Super-resolved WorldBridge walkthrough from a bakery through an ink-drawn prep room to a botanical atrium"></video>
@@ -63,14 +60,23 @@
         <figure><img src="comparisons/media/refs/06.jpg" width="640" height="360" alt="Painted botanical atrium"><figcaption>Botanical atrium</figcaption></figure>
       </figcaption>
     </figure>
-    <p class="teaser-caption">WorldBridge starts with images that barely overlap and imagines what comes into view as the camera moves.</p>
   </section>
+
+  <nav class="publication-links" aria-label="Page sections">
+        <a href="#benchmarks">Benchmark</a>
+        <a href="#method">Method</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#results">Results</a>
+        <a href="#comparisons">Video comparisons</a>
+        <a href="#point-clouds">Point clouds</a>
+  </nav>
 
   <section id="benchmarks" class="wrap standard-section" aria-labelledby="dataset-heading">
     <h2 id="dataset-heading" class="section-heading">WorldBridge benchmark</h2>
     <div class="sample-grid">
       <article class="sample-card" data-sample-set="short">
-        <h3>Short</h3><p>100 real clips, each with two endpoint views over 5–15 seconds.</p>
+        <header class="sample-header"><h3>Short</h3><span>100 clips</span></header>
+        <p>Two endpoint views · 5–15 seconds</p>
         <img src="assets/benchmark/short-04.webp" alt="Shop aisle to pumpkin display, with two endpoint views and their camera path" loading="lazy">
         <div class="sample-controls" hidden>
           <select aria-label="Short benchmark sample">
@@ -82,7 +88,8 @@
         </div>
       </article>
       <article class="sample-card" data-sample-set="long">
-        <h3>Long</h3><p>20 real sequences, each with six references along a 20–60 second path.</p>
+        <header class="sample-header"><h3>Long</h3><span>20 sequences</span></header>
+        <p>Six views along a 20–60 second path</p>
         <img src="assets/benchmark/long-19.webp" alt="Tokyo neighborhood streets, with six reference views along a camera path" loading="lazy">
         <div class="sample-controls" hidden>
           <select aria-label="Long benchmark sample">
@@ -94,7 +101,8 @@
         </div>
       </article>
       <article class="sample-card" data-sample-set="agent">
-        <h3>Agent</h3><p>20 synthetic worlds, each with six references on or off the same target path.</p>
+        <header class="sample-header"><h3>Agent</h3><span>20 worlds</span></header>
+        <p>Six on- or off-path views · Synthetic</p>
         <img src="assets/benchmark/agent-on-07.webp" alt="Public library, with six on-path reference views and the target camera trajectory" loading="lazy">
         <div class="sample-controls" hidden>
           <select aria-label="Agent benchmark sample">
@@ -268,49 +276,49 @@
           </optgroup>
         </select>
       </label>
-      <label class="field" id="cloud-pose-field">Reference poses
+      <label class="field" id="cloud-pose-field" hidden>Reference poses
         <select id="cloud-pose"><option value="on">On path</option><option value="off">Off path</option></select>
       </label>
       <label class="field">Baseline
         <select id="cloud-baseline"><option value="gae">GAE</option><option value="gld">GLD</option><option value="gen3r">Gen3R</option><option value="3drae">3DRAE</option></select>
       </label>
     </div>
-    <div class="cloud-inputs with-whitebox" aria-label="Scene inputs" role="group">
+    <div class="cloud-inputs" aria-label="Scene inputs" role="group">
       <div class="cloud-input-panel">
         <h3>Reference frames</h3>
         <div class="cloud-ref-strip">
-          <a href="assets/cloud-inputs/library-on-r1.webp"><img src="assets/cloud-inputs/library-on-r1.webp" alt="Public library (on-path), reference frame 1" loading="lazy"><span aria-hidden="true">R1</span></a>
-          <a href="assets/cloud-inputs/library-on-r2.webp"><img src="assets/cloud-inputs/library-on-r2.webp" alt="Public library (on-path), reference frame 2" loading="lazy"><span aria-hidden="true">R2</span></a>
-          <a href="assets/cloud-inputs/library-on-r3.webp"><img src="assets/cloud-inputs/library-on-r3.webp" alt="Public library (on-path), reference frame 3" loading="lazy"><span aria-hidden="true">R3</span></a>
-          <a href="assets/cloud-inputs/library-on-r4.webp"><img src="assets/cloud-inputs/library-on-r4.webp" alt="Public library (on-path), reference frame 4" loading="lazy"><span aria-hidden="true">R4</span></a>
-          <a href="assets/cloud-inputs/library-on-r5.webp"><img src="assets/cloud-inputs/library-on-r5.webp" alt="Public library (on-path), reference frame 5" loading="lazy"><span aria-hidden="true">R5</span></a>
-          <a href="assets/cloud-inputs/library-on-r6.webp"><img src="assets/cloud-inputs/library-on-r6.webp" alt="Public library (on-path), reference frame 6" loading="lazy"><span aria-hidden="true">R6</span></a>
+          <a href="assets/cloud-inputs/duke-campus-r1.webp"><img src="assets/cloud-inputs/duke-campus-r1.webp" alt="Duke campus paths, reference frame 1" loading="lazy"><span aria-hidden="true">R1</span></a>
+          <a href="assets/cloud-inputs/duke-campus-r2.webp"><img src="assets/cloud-inputs/duke-campus-r2.webp" alt="Duke campus paths, reference frame 2" loading="lazy"><span aria-hidden="true">R2</span></a>
+          <a href="assets/cloud-inputs/duke-campus-r3.webp"><img src="assets/cloud-inputs/duke-campus-r3.webp" alt="Duke campus paths, reference frame 3" loading="lazy"><span aria-hidden="true">R3</span></a>
+          <a href="assets/cloud-inputs/duke-campus-r4.webp"><img src="assets/cloud-inputs/duke-campus-r4.webp" alt="Duke campus paths, reference frame 4" loading="lazy"><span aria-hidden="true">R4</span></a>
+          <a href="assets/cloud-inputs/duke-campus-r5.webp"><img src="assets/cloud-inputs/duke-campus-r5.webp" alt="Duke campus paths, reference frame 5" loading="lazy"><span aria-hidden="true">R5</span></a>
+          <a href="assets/cloud-inputs/duke-campus-r6.webp"><img src="assets/cloud-inputs/duke-campus-r6.webp" alt="Duke campus paths, reference frame 6" loading="lazy"><span aria-hidden="true">R6</span></a>
         </div>
       </div>
-      <div class="cloud-input-panel cloud-diagram" id="cloud-whitebox">
+      <div class="cloud-input-panel cloud-diagram" id="cloud-whitebox" hidden>
         <h3>Scene whitebox</h3>
         <a href="assets/cloud-inputs/library-whitebox.webp"><img src="assets/cloud-inputs/library-whitebox.webp" alt="Public library, authored scene whitebox" loading="lazy"></a>
       </div>
       <div class="cloud-input-panel cloud-diagram" id="cloud-trajectory">
         <h3>Camera trajectory</h3>
-        <a href="assets/cloud-inputs/library-on-path.webp"><img src="assets/cloud-inputs/library-on-path.webp" alt="Public library (on-path), target camera trajectory and six reference poses" loading="lazy"></a>
+        <a href="assets/cloud-inputs/duke-campus-path.webp"><img src="assets/cloud-inputs/duke-campus-path.webp" alt="Duke campus paths, target camera trajectory and six reference poses" loading="lazy"></a>
       </div>
     </div>
-    <div class="cloud-grid paired">
+    <div class="cloud-grid">
       <figure class="cloud-panel" data-cloud="worldbridge">
         <figcaption>WorldBridge</figcaption>
-        <a href="assets/point-clouds/library-on-worldbridge.webp"><img src="assets/point-clouds/library-on-worldbridge.webp" loading="lazy" alt="Public library (on-path), WorldBridge point cloud and enlarged local view"></a>
+        <a href="assets/point-clouds/duke-campus-worldbridge.webp"><img src="assets/point-clouds/duke-campus-worldbridge.webp" loading="lazy" alt="Duke campus paths, WorldBridge point cloud and enlarged local view"></a>
       </figure>
       <figure class="cloud-panel" data-cloud="baseline">
         <figcaption>GAE</figcaption>
-        <a href="assets/point-clouds/library-on-gae.webp"><img src="assets/point-clouds/library-on-gae.webp" loading="lazy" alt="Public library (on-path), GAE point cloud and enlarged local view"></a>
+        <a href="assets/point-clouds/duke-campus-gae.webp"><img src="assets/point-clouds/duke-campus-gae.webp" loading="lazy" alt="Duke campus paths, GAE point cloud and enlarged local view"></a>
       </figure>
-      <figure class="cloud-panel" data-cloud="da3" hidden>
+      <figure class="cloud-panel" data-cloud="da3">
         <figcaption>Reference (DA3)</figcaption>
         <a href="assets/point-clouds/duke-campus-da3.webp"><img src="assets/point-clouds/duke-campus-da3.webp" loading="lazy" alt="Duke campus paths, DA3 reconstruction of captured views and bicycle close-up"></a>
       </figure>
     </div>
-    <p class="cloud-note">The lower views enlarge the boxed regions.</p>
+    <p class="cloud-note">The lower views enlarge the boxed regions. DA3 reconstructs the captured views for reference.</p>
   </section>
 </main>
 <footer><div class="wrap footer-inner"><a class="brand" href="#main" aria-label="WorldBridge home"><img src="assets/logo.png" width="1366" height="300" alt="WorldBridge"></a></div></footer>
