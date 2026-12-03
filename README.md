@@ -25,13 +25,10 @@ WorldBridge takes reference images with little or no overlap and generates RGB v
 ## Citation
 
 ```bibtex
-@misc{yan2026worldbridgebridgingscatteredviews,
-  title         = {WorldBridge: Bridging Scattered Views for Coherent 3D World Generation},
-  author        = {Weilong Yan and Jingyu Hu and Hongli Xu and Yifan Zhan and Beibei Lin and Anbang Wang and Qinqian Lei and Jingwei Huang and Robby T. Tan},
-  year          = {2026},
-  eprint        = {2611.34079},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  url           = {https://arxiv.org/abs/2611.34079}
+@article{yan2026worldbridge,
+  title={WorldBridge: Bridging Scattered Views for Coherent 3D World Generation},
+  author={Yan, Weilong and Hu, Jingyu and Xu, Hongli and Zhan, Yifan and Lin, Beibei and Wang, Anbang and Lei, Qinqian and Huang, Jingwei and Tan, Robby T},
+  journal={arXiv preprint arXiv:2611.34079},
+  year={2026}
 }
 ```
