@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  Weilong Yan<sup>1,2,*</sup>, Jingyu Hu<sup>3,†</sup>, Hongli Xu<sup>2,‡</sup>, Yifan Zhan<sup>4</sup>, Beibei Lin<sup>1</sup><br>
-  Anbang Wang<sup>2</sup>, Qinqian Lei<sup>1</sup>, Jingwei Huang<sup>2</sup>, Robby T. Tan<sup>1</sup>
+  <a href="https://davidyan2001.github.io/">Weilong Yan</a><sup>1,2,*</sup>, <a href="https://scholar.google.com/citations?user=Gn0lRNsAAAAJ">Jingyu Hu</a><sup>3,†</sup>, Hongli Xu<sup>2,‡</sup>, <a href="https://yifever20002.github.io/yifanzhan.github.io/">Yifan Zhan</a><sup>4</sup>, <a href="https://bb12346.github.io/">Beibei Lin</a><sup>1</sup><br>
+  <a href="https://aawangas.github.io/">Anbang Wang</a><sup>2</sup>, <a href="https://chelsielei.github.io/">Qinqian Lei</a><sup>1</sup>, <a href="https://cs.stanford.edu/~jingweih/">Jingwei Huang</a><sup>2</sup>, <a href="https://tanrobby.github.io/index.html">Robby T. Tan</a><sup>1</sup>
 </p>
 
 <p align="center">
