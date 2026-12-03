@@ -7,7 +7,11 @@
 </p>
 
 <p align="center">
-  Weilong Yan<sup>1,2,*</sup>, Jingyu Hu<sup>3,†</sup>, Hongli Xu<sup>2,‡</sup>, Yifan Zhan<sup>4</sup>, Beibei Lin<sup>1</sup>, Anbang Wang<sup>2</sup>, Qinqian Lei<sup>1</sup>, Jingwei Huang<sup>2</sup>, Robby T. Tan<sup>1</sup><br>
+  Weilong Yan<sup>1,2,*</sup>, Jingyu Hu<sup>3,†</sup>, Hongli Xu<sup>2,‡</sup>, Yifan Zhan<sup>4</sup>, Beibei Lin<sup>1</sup><br>
+  Anbang Wang<sup>2</sup>, Qinqian Lei<sup>1</sup>, Jingwei Huang<sup>2</sup>, Robby T. Tan<sup>1</sup>
+</p>
+
+<p align="center">
   <sup>1</sup> National University of Singapore · <sup>2</sup> Tencent · <sup>3</sup> The Chinese University of Hong Kong · <sup>4</sup> The University of Tokyo<br>
   <sup>*</sup> Work done during the internship at Tencent. &nbsp; <sup>†</sup> Corresponding author. &nbsp; <sup>‡</sup> Project leader.
 </p>
