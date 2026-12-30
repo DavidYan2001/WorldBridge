@@ -265,19 +265,55 @@ const benchmarks = {
 };
 (() => {
   const $ = selector => document.querySelector(selector);
-  const feature = $('#feature-video'), featurePlay = $('#feature-play');
-  featurePlay.onclick = async () => {
-    try { await feature.play(); } catch { feature.controls = true; }
+  const feature = $('#feature-video');
+  const picker = $('.demo-picker');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reel = {
+    src: feature.getAttribute('src'), poster: feature.getAttribute('poster'),
+    label: feature.getAttribute('aria-label')
   };
-  feature.onplay = () => {
-    feature.controls = true;
-    feature.parentElement.classList.add('playing'); featurePlay.hidden = true;
+  const bakery = {
+    src: 'assets/bakery-sr-1512p.mp4', poster: 'assets/bakery-sr-poster.webp',
+    label: 'Super-resolved walkthrough from a bakery through an ink-drawn prep room to a botanical atrium'
   };
-  feature.onended = () => {
-    feature.controls = false; featurePlay.hidden = false;
-    feature.parentElement.classList.remove('playing');
-    feature.load();
-  };
+  // Native controls remain available if the browser blocks muted playback.
+  const playFeature = () => feature.play().catch(() => {});
+  feature.muted = true;
+  if (!motion.matches && !navigator.connection?.saveData) playFeature();
+  motion.addEventListener('change', () => { if (motion.matches) feature.pause(); });
+
+  picker.hidden = false;
+  for (const button of picker.querySelectorAll('button')) {
+    button.onclick = () => {
+      const highlights = button.dataset.demo === 'highlights';
+      const video = highlights ? reel : bakery;
+      if (feature.getAttribute('src') !== video.src) {
+        feature.pause();
+        feature.poster = video.poster;
+        feature.src = video.src;
+        feature.loop = highlights;
+        feature.setAttribute('aria-label', video.label);
+        $('.hero-demo').classList.toggle('highlights', highlights);
+        $('.feature-refs').hidden = highlights;
+        for (const option of picker.querySelectorAll('button')) {
+          option.setAttribute('aria-pressed', String(option === button));
+        }
+      }
+      playFeature();
+    };
+  }
+  if ('IntersectionObserver' in window) {
+    let resume = false;
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !feature.paused) {
+        resume = feature.loop;
+        feature.pause();
+      } else if (entry.isIntersecting && resume) {
+        resume = false;
+        if (!motion.matches && feature.loop) playFeature();
+      }
+    }).observe(feature);
+  }
   const capabilities = $('#capabilities');
   const capabilityButtons = capabilities.querySelectorAll('[data-cap]');
   const sceneGroups = capabilities.querySelectorAll('.cap-scenes');

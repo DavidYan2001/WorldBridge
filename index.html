@@ -8,10 +8,10 @@
   <meta name="robots" content="noindex,nofollow">
   <title>WorldBridge · Bridging Scattered Views for Coherent 3D World Generation</title>
   <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=paper1">
+  <link rel="stylesheet" href="styles.css?v=reel1">
+  <script defer src="page.js?v=reel1"></script>
   <script defer src="assets/scenes.js"></script>
   <script defer src="viewer.js"></script>
-  <script defer src="page.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -47,19 +47,21 @@
         <a class="paper-link" href="https://huggingface.co/papers/2611.34079"><span aria-hidden="true">🤗</span> Hugging Face Papers <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
-    <p class="teaser-caption">WorldBridge brings scattered views into one 3D scene, generating the spaces between them as the camera moves.</p>
-    <figure class="hero-demo">
+    <figure class="hero-demo highlights">
       <div class="hero-screen">
-        <video id="feature-video" poster="assets/bakery-sr-poster.webp" src="assets/bakery-sr-1512p.mp4" preload="none" muted playsinline aria-label="Super-resolved WorldBridge walkthrough from a bakery through an ink-drawn prep room to a botanical atrium"></video>
-        <div class="feature-caption" id="feature-caption"><span>Super-resolved walkthrough</span><b>Bakery to atrium</b></div>
-        <button type="button" id="feature-play" aria-label="Play bakery walkthrough"><span class="play-shape"></span></button>
+        <video id="feature-video" poster="highlights.jpg" src="highlights.mp4" preload="none" controls muted loop playsinline aria-label="WorldBridge highlights: scattered reference images become continuous 3D walkthroughs"></video>
       </div>
-      <figcaption class="feature-refs"><div class="ref-label">Input references</div>
+      <figcaption class="feature-refs" hidden><div class="ref-label">Input references</div>
         <figure><img src="comparisons/media/refs/04.jpg" width="640" height="360" alt="Bakery counter with bread and pastries"><figcaption>Bakery</figcaption></figure>
         <figure><img src="comparisons/media/refs/05.jpg" width="640" height="360" alt="Ink drawing of a bakery prep room"><figcaption>Ink-drawn prep room</figcaption></figure>
         <figure><img src="comparisons/media/refs/06.jpg" width="640" height="360" alt="Painted botanical atrium"><figcaption>Botanical atrium</figcaption></figure>
       </figcaption>
     </figure>
+    <div class="demo-picker" role="group" aria-label="Choose a WorldBridge video" hidden>
+      <button type="button" aria-pressed="true" data-demo="highlights">Highlights · 15s</button>
+      <button type="button" aria-pressed="false" data-demo="bakery">Bakery to atrium · HD</button>
+    </div>
+    <p class="teaser-caption">WorldBridge brings scattered views into one 3D scene, generating the spaces between them as the camera moves.</p>
   </section>
 
   <nav class="publication-links" aria-label="Page sections">
